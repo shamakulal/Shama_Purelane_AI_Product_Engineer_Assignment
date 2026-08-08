@@ -1,0 +1,230 @@
+<section class="purelane-reviews" id="reviews">
+  <div class="purelane-reviews__container">
+
+    <div class="purelane-reviews__header">
+      <p class="purelane-reviews__eyebrow">
+        {{ section.settings.eyebrow }}
+      </p>
+
+      <h2>
+        {{ section.settings.heading }}
+      </h2>
+
+      {% if section.settings.subheading != blank %}
+        <p>{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+
+    {% if section.blocks.size > 0 %}
+
+      <div class="purelane-reviews__rail">
+
+        {% for block in section.blocks %}
+
+          <article
+            class="purelane-review"
+            {{ block.shopify_attributes }}
+          >
+
+            <div class="purelane-review__stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+
+            <blockquote>
+              “{{ block.settings.review }}”
+            </blockquote>
+
+            <div class="purelane-review__author">
+              <strong>{{ block.settings.name }}</strong>
+
+              {% if block.settings.location != blank %}
+                <span>{{ block.settings.location }}</span>
+              {% endif %}
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+
+<style>
+  .purelane-reviews {
+    padding: 90px 20px;
+    background: #012d2a;
+    color: #f4f1e9;
+    overflow: hidden;
+  }
+
+  .purelane-reviews__container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+  }
+
+  .purelane-reviews__header {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+  }
+
+  .purelane-reviews__eyebrow {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .6;
+  }
+
+  .purelane-reviews__header h2 {
+    margin: 0 0 14px;
+  }
+
+  .purelane-reviews__header p:last-child {
+    margin: 0;
+    opacity: .7;
+    line-height: 1.6;
+  }
+
+  .purelane-reviews__rail {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 5px 2px 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .purelane-reviews__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .purelane-review {
+    flex: 0 0 350px;
+    min-height: 250px;
+    padding: 30px;
+    border: 1px solid rgba(244,241,233,.16);
+    border-radius: 20px;
+    background: rgba(244,241,233,.06);
+    scroll-snap-align: start;
+  }
+
+  .purelane-review__stars {
+    margin-bottom: 20px;
+    color: #c9df72;
+    font-size: 15px;
+    letter-spacing: 3px;
+  }
+
+  .purelane-review blockquote {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .purelane-review__author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 25px;
+    font-size: 12px;
+  }
+
+  .purelane-review__author span {
+    opacity: .55;
+  }
+
+  @media (max-width: 600px) {
+    .purelane-reviews {
+      padding: 65px 16px;
+    }
+
+    .purelane-review {
+      flex-basis: 82vw;
+      padding: 25px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .purelane-reviews__rail {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Purelane Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CUSTOMER LOVE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean homes. Happy customers."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Real feedback from people who made the switch."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review",
+          "default": "Finally, a cleaner that actually works without the harsh chemical smell."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name",
+          "default": "Happy customer"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": "India"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Purelane Reviews",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

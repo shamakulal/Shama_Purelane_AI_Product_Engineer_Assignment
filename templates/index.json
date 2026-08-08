@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Clean That Lasts",
+        "subheading": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.",
+        "button_text": "Shop Now",
+        "secondary_button_text": "How it works",
+        "product_1": "YOUR_PRODUCT_1_HANDLE",
+        "product_1_label": "Single bottle",
+        "product_2": "YOUR_PRODUCT_2_HANDLE",
+        "product_3": "YOUR_PRODUCT_3_HANDLE"
+      }
+    },
+
+    "shop": {
+      "type": "purelane-products"
+    },
+
+    "combos": {
+      "type": "purelane-combos"
+    },
+
+    "bundles": {
+      "type": "purelane-bundles"
+    },
+
+    "reviews": {
+      "type": "purelane-reviews"
+    }
+  },
+
+  "order": [
+    "hero",
+    "shop",
+    "combos",
+    "bundles",
+    "reviews"
+  ]
+}

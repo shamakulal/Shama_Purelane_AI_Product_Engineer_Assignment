@@ -1,0 +1,344 @@
+<section class="purelane-combos" id="combos">
+  <div class="purelane-combos__container">
+
+    <div class="purelane-combos__header">
+      <p class="purelane-combos__eyebrow">
+        {{ section.settings.eyebrow }}
+      </p>
+
+      <h2>{{ section.settings.heading }}</h2>
+
+      {% if section.settings.subheading != blank %}
+        <p>{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+
+    {% if section.blocks.size > 0 %}
+
+      <div class="purelane-combos__grid">
+
+        {% for block in section.blocks %}
+
+          {% assign product = block.settings.product %}
+
+          {% if product != blank %}
+
+            <article
+              class="purelane-combo-card"
+              {{ block.shopify_attributes }}
+            >
+
+              <a
+                href="{{ product.url }}"
+                class="purelane-combo-card__image"
+              >
+
+                {% if product.featured_image %}
+
+                  {{
+                    product.featured_image
+                    | image_url: width: 800
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '360, 540, 720, 800',
+                      sizes: '(max-width: 749px) 90vw, 30vw',
+                      alt: product.featured_image.alt | default: product.title
+                  }}
+
+                {% else %}
+
+                  <div class="purelane-combo-card__placeholder">
+                    No image
+                  </div>
+
+                {% endif %}
+
+              </a>
+
+
+              <div class="purelane-combo-card__content">
+
+                {% if block.settings.label != blank %}
+                  <span class="purelane-combo-card__label">
+                    {{ block.settings.label }}
+                  </span>
+                {% endif %}
+
+
+                <h3>
+                  <a href="{{ product.url }}">
+                    {{ product.title }}
+                  </a>
+                </h3>
+
+
+                <div class="purelane-combo-card__price">
+
+                  <strong>
+                    {{ product.price | money }}
+                  </strong>
+
+                  {% if product.compare_at_price > product.price %}
+                    <s>
+                      {{ product.compare_at_price | money }}
+                    </s>
+                  {% endif %}
+
+                </div>
+
+
+                {% if product.available %}
+
+                  <a
+                    href="{{ product.url }}"
+                    class="purelane-combo-card__button"
+                  >
+                    {{ block.settings.button_text }}
+                  </a>
+
+                {% else %}
+
+                  <span class="purelane-combo-card__button is-disabled">
+                    Sold out
+                  </span>
+
+                {% endif %}
+
+              </div>
+
+            </article>
+
+          {% endif %}
+
+        {% endfor %}
+
+      </div>
+
+    {% else %}
+
+      <p class="purelane-combos__empty">
+        Add combo products from the Theme Editor.
+      </p>
+
+    {% endif %}
+
+  </div>
+</section>
+
+
+<style>
+  .purelane-combos {
+    padding: 90px 20px;
+    background: #012d2a;
+    color: #fff;
+  }
+
+  .purelane-combos__container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+  }
+
+  .purelane-combos__header {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+  }
+
+  .purelane-combos__eyebrow {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .7;
+  }
+
+  .purelane-combos__header h2 {
+    margin: 0 0 14px;
+  }
+
+  .purelane-combos__header p:last-child {
+    margin: 0;
+    opacity: .7;
+    line-height: 1.6;
+  }
+
+  .purelane-combos__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .purelane-combo-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+
+  .purelane-combo-card__image {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: rgba(255,255,255,.06);
+  }
+
+  .purelane-combo-card__image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    padding: 25px;
+  }
+
+  .purelane-combo-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    opacity: .5;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+
+  .purelane-combo-card__content {
+    padding: 22px;
+  }
+
+  .purelane-combo-card__label {
+    display: inline-block;
+    margin-bottom: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .65;
+  }
+
+  .purelane-combo-card h3 {
+    margin: 0;
+    min-height: 48px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .purelane-combo-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .purelane-combo-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .purelane-combo-card__price s {
+    opacity: .5;
+    font-size: 13px;
+  }
+
+  .purelane-combo-card__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 17px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #d9ef68;
+    color: #012d2a;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .purelane-combo-card__button.is-disabled {
+    opacity: .45;
+  }
+
+  @media (max-width: 800px) {
+    .purelane-combos {
+      padding: 65px 16px;
+    }
+
+    .purelane-combos__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Purelane Combos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "BEST SELLERS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best-selling combos"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Bundle your favourites and save more."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "combo",
+      "name": "Combo",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Combo product"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Best seller"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "Shop combo"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Purelane Combos",
+      "blocks": [
+        {
+          "type": "combo"
+        },
+        {
+          "type": "combo"
+        },
+        {
+          "type": "combo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

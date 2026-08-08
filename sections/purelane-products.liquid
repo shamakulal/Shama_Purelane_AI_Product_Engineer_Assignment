@@ -1,0 +1,197 @@
+<section class="purelane-products" id="shop">
+  <div class="purelane-products__container">
+
+    <div class="purelane-products__header">
+      <p class="purelane-products__eyebrow">
+        {{ section.settings.eyebrow }}
+      </p>
+
+      <h2>
+        {{ section.settings.heading }}
+      </h2>
+
+      {% if section.settings.subheading != blank %}
+        <p>
+          {{ section.settings.subheading }}
+        </p>
+      {% endif %}
+    </div>
+
+
+    {% if section.settings.collection != blank %}
+
+      <div class="purelane-products__grid">
+
+        {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
+
+          <article class="purelane-product-card">
+
+            <a
+              href="{{ product.url }}"
+              class="purelane-product-card__image"
+              aria-label="{{ product.title | escape }}"
+            >
+
+              {% if product.featured_image %}
+
+                {{
+                  product.featured_image
+                  | image_url: width: 800
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '360, 540, 720, 800',
+                    sizes: '(max-width: 749px) 90vw, 25vw',
+                    alt: product.featured_image.alt | default: product.title
+                }}
+
+              {% else %}
+
+                <div
+                  class="purelane-product-card__placeholder"
+                  role="img"
+                  aria-label="No image available for {{ product.title | escape }}"
+                >
+                  <span>No image</span>
+                </div>
+
+              {% endif %}
+
+
+              {% unless product.available %}
+                <span class="purelane-product-card__badge">
+                  Sold out
+                </span>
+              {% endunless %}
+
+            </a>
+
+
+            <div class="purelane-product-card__content">
+
+              <h3>
+                <a href="{{ product.url }}">
+                  {{ product.title }}
+                </a>
+              </h3>
+
+
+              <div class="purelane-product-card__price">
+
+                <strong>
+                  {{ product.price | money }}
+                </strong>
+
+                {% if product.compare_at_price > product.price %}
+                  <s>
+                    {{ product.compare_at_price | money }}
+                  </s>
+                {% endif %}
+
+              </div>
+
+
+              {% if product.compare_at_price > product.price %}
+
+                <span class="purelane-product-card__sale">
+                  Save
+                  {{
+                    product.compare_at_price
+                    | minus: product.price
+                    | money
+                  }}
+                </span>
+
+              {% endif %}
+
+
+              {% if product.available %}
+
+                <a
+                  href="{{ product.url }}"
+                  class="purelane-product-card__button"
+                >
+                  {{ section.settings.button_text }}
+                </a>
+
+              {% else %}
+
+                <span
+                  class="purelane-product-card__button purelane-product-card__button--disabled"
+                  aria-disabled="true"
+                >
+                  Sold out
+                </span>
+
+              {% endif %}
+
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+    {% else %}
+
+      <div class="purelane-products__empty">
+        <p>Select a collection from the Theme Editor.</p>
+      </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Purelane Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "PURELANE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop Purelane"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Effective homecare made with thoughtful ingredients."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Product collection"
+      
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Product button text",
+      "default": "View Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Products"
+    }
+  ]
+}
+{% endschema %}
